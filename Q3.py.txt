@@ -1,0 +1,45 @@
+class ATM:
+
+    def __init__(self, password, balance):
+        self.password = password
+        self.balance = balance
+        self.state = "unauthorized"
+
+    def login(self, pwd):
+        if self.state == "unauthorized" and pwd == self.password:
+            self.state = "authorized"
+            return True
+        return False
+
+    def logout(self):
+        if self.state == "authorized":
+            self.state = "unauthorized"
+            return True
+        return False
+
+    def deposit(self, amount):
+        if self.state == "authorized":
+            self.balance += amount
+            return True
+        return False
+
+    def withdraw(self, amount):
+        if self.state == "authorized" and self.balance >= amount:
+            self.balance -= amount
+            return True
+        return False
+
+    def getBalance(self):
+        if self.state == "authorized":
+            return self.balance
+        return None
+
+atm = ATM("hacker",10)
+
+print(atm.login("foo"))
+print(atm.login("hacker"))
+print(atm.withdraw(15))
+print(atm.deposit(20))
+print(atm.withdraw(15))
+print(atm.getBalance())
+print(atm.logout())

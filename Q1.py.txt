@@ -1,0 +1,22 @@
+from collections import Counter
+
+def get_stop_words(text, k):
+    words = text.split()
+
+    count = Counter(words)
+    result = []
+
+    visited = set()
+
+    for word in words:
+        if word not in visited:
+            if count[word] >= k:
+                result.append(word)
+            visited.add(word)
+
+    return result
+
+text = "a mouse is smaller than a dog but a dog is stronger"
+k = 2
+
+print(get_stop_words(text, k))
